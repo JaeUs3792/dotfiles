@@ -52,3 +52,9 @@ hl.config({
     movefocus_cycles_fullscreen = true,
   },
 })
+
+-- Organum takes over the notes key from Obsidian.
+o.rebind("SUPER + SHIFT + O", "Organum", { launch = "organum", focus = "^organum$" })
+
+-- Jaevil editor.
+o.bind("SUPER + SHIFT + V", "Jaevil", { launch = "jaevil", focus = "^jaevil$" })
