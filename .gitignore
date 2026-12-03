@@ -21,3 +21,5 @@
 *.wasm
 _ide/
 .config/fcitx5/conf/cached_layouts
+/.config/nushell/history.txt
+/.config/nushell/history.sqlite3*
