@@ -1,0 +1,7 @@
+gui:
+  nerdFontsVersion: "3"
+  language: ko
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never --line-numbers {{if gt .width 160}}--side-by-side{{end}}
+      name: delta
