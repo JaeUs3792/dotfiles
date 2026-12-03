@@ -8,7 +8,7 @@ super+shift+p
     ~/scripts/pythonpad
 #Apps and programs
 super+e
-    emacsclient -c -a 'emacs'
+    jaevil
 super+f
 	vivaldi-stable --password-store=kwallet6
 # workspace
