@@ -1,0 +1,48 @@
+#!/usr/bin/python3
+"""Select register bank 0 on the ODROID-H4's IT8613E hardware monitor.
+
+The firmware leaves bank 2 selected, which hides the chip ID register and makes
+the it87 driver's probe fail with "No such device". Run before loading it87.
+"""
+import os
+import sys
+
+SIO = 0x2E
+fd = os.open("/dev/port", os.O_RDWR)
+
+
+def outb(port, value):
+    os.lseek(fd, port, 0)
+    os.write(fd, bytes([value]))
+
+
+def inb(port):
+    os.lseek(fd, port, 0)
+    return os.read(fd, 1)[0]
+
+
+def sio(reg):
+    outb(SIO, reg)
+    return inb(SIO + 1)
+
+
+# Enter Super I/O config mode, identify the chip, find the monitor's base.
+for b in (0x87, 0x01, 0x55, 0x55):
+    outb(SIO, b)
+chip = (sio(0x20) << 8) | sio(0x21)
+outb(SIO, 0x07)
+outb(SIO + 1, 0x04)
+base = (sio(0x60) << 8) | sio(0x61)
+outb(SIO, 0x02)
+outb(SIO + 1, 0x02)
+
+if chip != 0x8613 or base == 0 or base == 0xFFFF:
+    sys.exit(f"it87-bank0: unexpected chip {chip:#06x} at {base:#06x}, not touching it")
+
+addr, data = base + 5, base + 6
+outb(addr, 0x06)
+value = inb(data)
+if value & 0x60:
+    outb(addr, 0x06)
+    outb(data, value & ~0x60)
+    print(f"it87-bank0: bank register {value:#04x} -> {value & ~0x60:#04x}")

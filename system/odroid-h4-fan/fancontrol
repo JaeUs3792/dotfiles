@@ -1,0 +1,14 @@
+# ODROID-H4 fan curve: the fan header (pwm2) follows the CPU package temperature.
+# Below MINTEMP the fan gets MINPWM; at MAXTEMP and above it runs at MAXPWM.
+# After editing: sudo systemctl restart fancontrol
+INTERVAL=5
+DEVPATH=hwmon2=devices/platform/coretemp.0 hwmon3=devices/platform/it87.2608
+DEVNAME=hwmon2=coretemp hwmon3=it8613
+FCTEMPS=hwmon3/pwm2=hwmon2/temp1_input
+FCFANS=hwmon3/pwm2=hwmon3/fan2_input
+MINTEMP=hwmon3/pwm2=45
+MAXTEMP=hwmon3/pwm2=80
+MINSTART=hwmon3/pwm2=110
+MINSTOP=hwmon3/pwm2=50
+MINPWM=hwmon3/pwm2=0
+MAXPWM=hwmon3/pwm2=255
