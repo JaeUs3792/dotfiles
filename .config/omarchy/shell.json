@@ -2,7 +2,7 @@
   "version": 1,
   "idle": {
     "screensaver": 0,
-    "lock": 300
+    "lock": 900
   },
   "bar": {
     "position": "top",
@@ -13,7 +13,7 @@
           "id": "omarchy.menu"
         },
         {
-          "id": "omarchy.workspaces"
+          "id": "jaeus.workspaces"
         }
       ],
       "centerBegin": [
