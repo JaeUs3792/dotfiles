@@ -18,6 +18,8 @@ elif [[ $JUPCID == "LAPTOP" ]]; then
     #export QT_SCALE_FACTOR=1.5
 fi
 xsetroot -cursor_name left_ptr
+# Keyboard has no dedicated Hangul key: Right Alt sends Hangul (fcitx5 trigger, Emacs toggle)
+setxkbmap -option korean:ralt_hangul
 
 ##################################################
 # AUTOSTART
