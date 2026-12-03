@@ -23,3 +23,6 @@ _ide/
 .config/fcitx5/conf/cached_layouts
 /.config/nushell/history.txt
 /.config/nushell/history.sqlite3*
+
+# local backups made while editing live configs
+*.bak.*

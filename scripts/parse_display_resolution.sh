@@ -1,3 +1,0 @@
-
-dp=$(xrandr)
-echo $dp
