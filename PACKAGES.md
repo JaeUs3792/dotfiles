@@ -7,7 +7,8 @@ Omarchy 기본 설치 이후에 직접 추가한 패키지 목록입니다. 새�
 
 ```bash
 omarchy pkg add vivaldi yazi fish gimp godot git-delta smartmontools libva-utils \
-  ttf-firacode-nerd ttf-nerd-fonts-symbols-mono
+  ttf-firacode-nerd ttf-nerd-fonts-symbols-mono \
+  gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav
 ```
 
 ## 공식 저장소
@@ -25,6 +26,10 @@ omarchy pkg add vivaldi yazi fish gimp godot git-delta smartmontools libva-utils
 | `ttf-nerd-fonts-symbols-mono` | Jaevil 아이콘 폰트 (Symbols Nerd Font Mono) | 위와 같음 | 2026-12-03 |
 | `smartmontools` | 디스크 SMART 상태 확인 (`smartctl`) | 없음 | 2026-12-03 |
 | `libva-utils` | 하드웨어 비디오 가속 확인 (`vainfo`) | 없음 | 2026-12-03 |
+| `gst-plugins-base` | Layerec의 유튜브·영상 창 재생 (GStreamer 플러그인) | 없음 | 2026-12-04 |
+| `gst-plugins-good` | 위와 같음 | 없음 | 2026-12-04 |
+| `gst-plugins-bad` | 위와 같음 | 없음 | 2026-12-04 |
+| `gst-libav` | 위와 같음 (FFmpeg 기반 코덱) | 없음 | 2026-12-04 |
 
 ## AUR
 
@@ -35,6 +40,12 @@ omarchy pkg aur add verible-bin
 | 패키지 | 용도 | 관련 설정 | 추가한 날 |
 |---|---|---|---|
 | `verible-bin` | Verilog/SystemVerilog 포매터·린터·언어 서버 | 없음 | 2026-12-03 |
+
+## 패키지 관리자 밖에서 설치한 것
+
+| 프로그램 | 용도 | 설치 방법 | 관련 설정 | 추가한 날 |
+|---|---|---|---|---|
+| `rustup` | Rust 툴체인 관리자 (`rustc`, `cargo`, `rust-analyzer`) | `omarchy install dev-env rust` (`clang` 설치 후 공식 rustup 스크립트 실행) | `.config/fish/config.fish`의 `~/.cargo/bin` PATH | 2026-12-04 |
 
 ## 설정이 필요로 하지만 Omarchy가 이미 제공하는 것
 
