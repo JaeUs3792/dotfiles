@@ -2,6 +2,7 @@
 image/jpeg=feh-2.desktop;
 image/webp=org.kde.gwenview.desktop;
 image/png=nsxiv.desktop;feh.desktop;imv.desktop;
+application/pdf=org.pwmt.zathura-pdf-mupdf.desktop;
 
 [Default Applications]
 image/jpeg=org.kde.gwenview.desktop
