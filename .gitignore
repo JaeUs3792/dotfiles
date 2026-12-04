@@ -2,7 +2,6 @@
 !.ssh/config
 /.config/htop/
 /.config/qutebrowser/
-/.config/tmux/
 /.config/blender/
 /.config/configstore/
 /.config/dconf/
@@ -26,3 +25,4 @@ _ide/
 
 # local backups made while editing live configs
 *.bak.*
+/.config/fish/fish_variables
