@@ -91,19 +91,10 @@ alias ....='cd ../../..'
 alias .....='cd ../../../..'
 alias ......='cd ../../../../..'
 
-# Get fastest mirrors
-alias mirror="sudo cachyos-rate-mirrors"
 # Cleanup orphaned packages
 alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
 # Recent installed packages
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
-
-# emacs
-# Detach from fcitx5 so the Hangul key reaches Emacs (see bspwmrc)
-alias emd="env XMODIFIERS=@im=none GTK_IM_MODULE= QT_IM_MODULE= emacs --daemon"
-alias emdk="emacsclient --eval '(kill-emacs)'"
-alias em="emacsclient -c -a 'emacs'"
-alias emt="emacsclient -c -a 'emacs -nw'"
 
 #neovim to vi
 alias vi=nvim
@@ -113,7 +104,6 @@ alias jctl="journalctl -p 3 -xb"
 
 export EDITOR=nvim
 export VISUAL=nvim
-export PYTHONSTARTUP=$HOME/.dotfiles/scripts/my_imports.py
 
 starship init fish | source
 zoxide init fish | source
