@@ -6,7 +6,7 @@ Omarchy 기본 설치 이후에 직접 추가한 패키지 목록입니다. 새�
 한 번에 설치:
 
 ```bash
-omarchy pkg add vivaldi yazi gimp godot git-delta smartmontools libva-utils \
+omarchy pkg add vivaldi yazi fish nushell gimp godot git-delta smartmontools libva-utils \
   ttf-firacode-nerd ttf-nerd-fonts-symbols-mono dkms
 ```
 
@@ -16,6 +16,9 @@ omarchy pkg add vivaldi yazi gimp godot git-delta smartmontools libva-utils \
 |---|---|---|---|
 | `vivaldi` | 기본 웹 브라우저 | `.config/mimeapps.list` | 2026-12-03 |
 | `yazi` | 터미널 파일 관리자. 플러그인은 `ya pkg install`로 설치 | `.config/yazi/` | 2026-12-03 |
+| `fish` | 터미널의 기본 대화형 셸 (로그인 셸은 bash 유지) | `.config/fish/`, `~/.config/foot/foot.ini`의 `shell=fish` | 2026-12-03 |
+| `nushell` | 구조화된 데이터를 다루는 셸 (`nu`) | `.config/nushell/` (아직 미연결) | 2026-12-03 |
+| `tailscale` | 메시 VPN. `omarchy install service tailscale`로 설치·설정 | `.config/omarchy/shell.json` (바 위젯) | 2026-12-04 |
 | `gimp` | 이미지 편집 | 없음 | 2026-12-03 |
 | `godot` | 게임 엔진 | 없음 | 2026-12-03 |
 | `git-delta` | lazygit의 side-by-side diff 표시 | `.config/lazygit/config.yml` | 2026-12-03 |
@@ -28,12 +31,13 @@ omarchy pkg add vivaldi yazi gimp godot git-delta smartmontools libva-utils \
 ## AUR
 
 ```bash
-omarchy pkg aur add it87-dkms-git
+omarchy pkg aur add it87-dkms-git verible-bin
 ```
 
 | 패키지 | 용도 | 관련 설정 | 추가한 날 |
 |---|---|---|---|
 | `it87-dkms-git` | ODROID-H4의 팬·센서 칩(IT8613E) 드라이버 | `system/odroid-h4-fan/` | 2026-12-03 |
+| `verible-bin` | Verilog/SystemVerilog 포매터·린터·언어 서버 | 없음 | 2026-12-03 |
 
 ### ODROID-H4 팬 제어
 
@@ -63,7 +67,7 @@ sudo systemctl enable --now it87-load.service fancontrol.service
 | `lazygit` | `.config/lazygit/` |
 | `fcitx5` | `.config/fcitx5/` |
 | `mpv` | `.config/mpv/` |
-| `tmux` | `.tmux.conf` |
+| `tmux` | `.config/tmux/` (Omarchy 기본 + fish 셸) |
 | Nerd Font (JetBrainsMono) | lazygit 아이콘 (`nerdFontsVersion: "3"`) |
 
 ## 설정만 있고 아직 설치하지 않은 것
@@ -71,7 +75,6 @@ sudo systemctl enable --now it87-load.service fancontrol.service
 저장소에 설정은 들어 있지만 이 시스템에는 프로그램이 없습니다. 쓰려면 설치가
 필요합니다.
 
-- `fish`, `nushell`
 - `emacs`
 - `zellij`
 - `ghostty`, `wezterm`
