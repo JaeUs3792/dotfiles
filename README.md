@@ -72,6 +72,24 @@ ln -s ~/.dotfiles/.local/bin/organum ~/.local/bin/organum
 - 로그는 실행할 때마다 이어 쓰고, 1 MB를 넘으면 `organum.log.1`로 넘깁니다(한 세대만
   보관). 터미널에서 실행해도 출력은 화면이 아니라 이 파일로 갑니다.
 
+### herdr 에이전트 연동 (2026-12-08)
+
+herdr가 Claude Code 세션의 상태를 알 수 있도록 연동을 설치해 뒀습니다. 파일은
+dotfiles에 넣지 않고 명령으로 재현합니다. 훅 스크립트는 herdr가 자기 버전에 맞춰
+만드는 것이라 고정해 두면 herdr 업데이트 때 어긋나기 때문입니다.
+
+```bash
+herdr integration install claude   # 설치
+herdr integration status           # 확인: "claude: current" 로 나오면 됨
+```
+
+- 설치하면 `~/.claude/hooks/herdr-agent-state.sh`가 생기고, `~/.claude/settings.json`에
+  세션 시작 훅이 추가됩니다.
+- 다른 에이전트는 설치하지 않았습니다. 필요하면 `herdr integration install <이름>`
+  (`pi`, `codex`, `opencode` 등)으로 추가합니다.
+- Omarchy로 에이전트를 새로 설치할 때는 `omarchy-agent-integrate-herdr`가 이 연동을
+  자동으로 걸어 줍니다.
+
 ### Zen 브라우저 (2026-12-08)
 
 - **UI 언어를 한국어로 고정** (`intl.locale.requested = "ko"`). Zen은 한국어 번역을
