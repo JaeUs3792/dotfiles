@@ -5,3 +5,6 @@ user_pref("intl.locale.requested", "ko");
 user_pref("signon.rememberSignons", false);
 user_pref("signon.autofillForms", false);
 user_pref("signon.generation.enabled", false);
+
+// 서명 없는 확장 허용: 직접 만든 Keyshift(keyshift@jaeus.local)를 설치하기 위해 필요
+user_pref("xpinstall.signatures.required", false);

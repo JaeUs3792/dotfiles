@@ -67,9 +67,32 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
   `signon.generation.enabled` 모두 `false`). 브라우저에 비밀번호를 저장하지 않기로 함.
 - `user.js`는 Zen을 켤 때마다 다시 적용됩니다. 설정 화면에서 이 값들을 바꿔도
   재시작하면 되돌아가므로, 바꾸려면 이 파일을 고칩니다.
+- **서명 없는 확장 허용** (`xpinstall.signatures.required = false`). 아래 Keyshift가
+  서명되지 않은 확장이라 필요합니다. 이 값을 되돌리면 Keyshift가 꺼집니다.
 - 북마크·탭·확장 기능은 Firefox Sync(Mozilla 계정)로 맞출 수 있습니다. 쓴다면
   동기화 항목에서 비밀번호는 빼 둡니다. `about:config` 값은 대부분 동기화되지 않아
   이 `user.js`가 그 역할을 합니다.
+
+#### 확장 기능
+
+| 확장 | 출처 | 용도 |
+|---|---|---|
+| uBlock Origin | addons.mozilla.org | 광고·추적 차단 |
+| Bitwarden | addons.mozilla.org | 비밀번호 관리자. 브라우저 자체 비밀번호 저장을 끈 대신 씀 |
+| SingleFile | addons.mozilla.org | 웹 페이지를 HTML 파일 하나로 저장 |
+| Flagfox | addons.mozilla.org | 접속한 서버의 국가 표시 |
+| Keyshift 0.2.0 | 직접 만든 확장 (`~/Work/keyshift`, `git.jaeus.org/JaeUs/keyshift`) | 웹 페이지 영상·음악의 피치(조옮김), 속도, 구간 반복 조절 |
+
+Keyshift는 스토어에 올리지 않은 확장이라 설치 방법이 다릅니다 (2026-12-08 설치).
+
+1. `user.js`가 적용된 상태여야 합니다(서명 없는 확장 허용). 적용 후 Zen을 재시작합니다.
+2. Zen에서 `~/Work/keyshift/dist/keyshift-0.2.0.xpi`를 엽니다. 주소창에
+   `file:///home/jaeus/Work/keyshift/dist/keyshift-0.2.0.xpi`를 넣거나,
+   `about:addons`의 톱니바퀴 → "파일에서 부가 기능 설치"를 씁니다.
+3. 새 버전을 만들면 같은 방법으로 새 `.xpi`를 다시 설치합니다. 자동 업데이트는 없습니다.
+
+확장 ID는 `keyshift@jaeus.local`이고 Firefox 140 이상이 필요합니다. 확장 자체의
+설명과 피치 변환 원리는 keyshift 저장소의 README에 있습니다.
 
 ## 작업 규칙
 
