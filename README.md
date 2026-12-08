@@ -32,6 +32,7 @@ ln -s ~/.dotfiles/.config/mimeapps.list  ~/.config/mimeapps.list
 ln -s ~/.dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
 ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
       ~/.config/omarchy/plugins/jaeus.workspaces
+ln -s ~/.dotfiles/.local/bin/organum ~/.local/bin/organum
 ```
 
 링크를 걸기 전에 같은 이름의 기존 폴더/파일이 있으면 먼저 옮겨 둡니다. 필요한
@@ -57,6 +58,19 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
 | lazygit | `.config/lazygit/` | 한국어 UI, Nerd Font 아이콘, delta side-by-side diff |
 | 기본 앱 | `.config/mimeapps.list` | 기본 브라우저는 Zen, 텍스트 파일은 Omarchy 편집기 |
 | Zen 브라우저 | `.config/zen/user.js` | 아래 참고 |
+| Organum 실행 스크립트 | `.local/bin/organum` | 아래 참고 |
+
+### Organum 실행 스크립트 (2026-12-09)
+
+- `~/.local/share/organum/organum` 바이너리를 띄우는 래퍼입니다. 바이너리 설치와
+  갱신 방법은 `~/Work/OrganumNotes/HANDOFF.md`에 있습니다.
+- **`WEBKIT_DISABLE_DMABUF_RENDERER=1`**: 이 컴퓨터는 NVIDIA라 WebKitGTK가 GBM 버퍼를
+  못 잡아 창이 비어 보입니다. Intel GPU 컴퓨터에서는 이 줄이 필요 없습니다.
+- **출력을 `~/.local/state/organum/organum.log`에 남김**. 런처로 띄우면 출력이
+  `/dev/null`로 가서, 2026-12-09 WebKit 렌더러가 abort했을 때 WebKit이 직전에 찍는
+  이유 메시지를 못 건졌습니다. 다시 죽으면 이 로그의 마지막 줄을 봅니다.
+- 로그는 실행할 때마다 이어 쓰고, 1 MB를 넘으면 `organum.log.1`로 넘깁니다(한 세대만
+  보관). 터미널에서 실행해도 출력은 화면이 아니라 이 파일로 갑니다.
 
 ### Zen 브라우저 (2026-12-08)
 
