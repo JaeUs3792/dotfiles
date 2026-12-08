@@ -67,6 +67,9 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
   `signon.generation.enabled` 모두 `false`). 브라우저에 비밀번호를 저장하지 않기로 함.
 - `user.js`는 Zen을 켤 때마다 다시 적용됩니다. 설정 화면에서 이 값들을 바꿔도
   재시작하면 되돌아가므로, 바꾸려면 이 파일을 고칩니다.
+- **번역 제안 팝업을 끔** (`browser.translations.automaticallyPopup = false`).
+  외국어 페이지를 열 때마다 뜨는 제안이 불필요해서 끔. 번역 기능 자체는 켜져 있어
+  필요하면 주소창의 번역 버튼을 누르면 됩니다.
 - **서명 없는 확장 허용** (`xpinstall.signatures.required = false`). 아래 Keyshift가
   서명되지 않은 확장이라 필요합니다. 이 값을 되돌리면 Keyshift가 꺼집니다.
 - 북마크·탭·확장 기능은 Firefox Sync(Mozilla 계정)로 맞출 수 있습니다. 쓴다면
