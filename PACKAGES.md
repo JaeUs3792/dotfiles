@@ -6,7 +6,7 @@ Omarchy 기본 설치 이후에 직접 추가한 패키지 목록입니다. 새�
 한 번에 설치:
 
 ```bash
-omarchy pkg add vivaldi yazi fish gimp godot git-delta smartmontools libva-utils \
+omarchy pkg add zen-browser-bin vivaldi yazi fish gimp godot git-delta smartmontools libva-utils \
   ttf-firacode-nerd ttf-nerd-fonts-symbols-mono \
   gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav
 ```
@@ -15,7 +15,8 @@ omarchy pkg add vivaldi yazi fish gimp godot git-delta smartmontools libva-utils
 
 | 패키지 | 용도 | 관련 설정 | 추가한 날 |
 |---|---|---|---|
-| `vivaldi` | 기본 웹 브라우저 | `.config/mimeapps.list` | 2026-12-03 |
+| `zen-browser-bin` | 기본 웹 브라우저 (Zen) | `.config/mimeapps.list`, `.config/zen/user.js` | 2026-12-08 |
+| `vivaldi` | 웹 브라우저 (기본은 Zen으로 바뀜) | 없음 | 2026-12-03 |
 | `yazi` | 터미널 파일 관리자. 플러그인은 `ya pkg install`로 설치 | `.config/yazi/` | 2026-12-03 |
 | `fish` | 터미널의 기본 대화형 셸 (로그인 셸은 bash 유지) | `.config/fish/`, `.config/foot/foot.ini`의 `shell=fish` | 2026-12-03 |
 | `tailscale` | 메시 VPN. `omarchy install service tailscale`로 설치·설정 | `.config/omarchy/shell.json` (바 위젯) | 2026-12-04 |
