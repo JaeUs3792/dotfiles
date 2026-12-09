@@ -35,3 +35,15 @@
 
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
+
+-- Per-machine monitor setup lives in hypr/hosts/<hostname>.lua and is loaded
+-- only on the machine with that hostname, so one branch serves every PC.
+-- A machine without a file there uses the monitor panel's choices alone.
+local hostname_file = io.open("/etc/hostname", "r")
+local hostname = hostname_file and hostname_file:read("l") or ""
+if hostname_file then
+  hostname_file:close()
+end
+if hostname ~= "" then
+  require("default.hypr.require_optional").module("hypr.hosts." .. hostname)
+end
