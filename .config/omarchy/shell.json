@@ -1,13 +1,19 @@
 {
+  "version": 1,
+  "idle": {
+    "screensaver": 0,
+    "lock": 900
+  },
   "bar": {
-    "background": "glassy",
+    "position": "top",
+    "background": "opaque",
     "layout": {
-      "center": [
+      "left": [
         {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
-          "verticalFormat": "HH\n—\nmm"
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "jaeus.workspaces"
         }
       ],
       "centerBegin": [
@@ -15,8 +21,17 @@
           "id": "omarchy.indicators"
         }
       ],
+      "center": [
+        {
+          "id": "omarchy.clock",
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
       "centerEnd": [
         {
+          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Seoul",
@@ -38,22 +53,13 @@
               "name": "Dubai",
               "zone": "Asia/Dubai"
             }
-          ],
-          "id": "omarchy.elsewhen"
+          ]
         },
         {
           "id": "omarchy.weather"
         },
         {
           "id": "omarchy.system-update"
-        }
-      ],
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "jaeus.workspaces"
         }
       ],
       "right": [
@@ -90,10 +96,10 @@
           "id": "superwhisper.panel"
         }
       ]
-    },
-    "position": "top"
+    }
   },
   "dock": {
+    "position": "bottom",
     "pinned": [
       "org.gnome.Nautilus",
       "chromium",
@@ -101,13 +107,7 @@
       "omacalc",
       "omawrite",
       "YouTube"
-    ],
-    "position": "bottom"
+    ]
   },
-  "idle": {
-    "lock": 900,
-    "screensaver": 0
-  },
-  "plugins": [],
-  "version": 1
+  "plugins": []
 }

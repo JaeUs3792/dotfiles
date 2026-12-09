@@ -48,7 +48,7 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
 | 대상 | 위치 | 결정한 내용 |
 |---|---|---|
 | Hyprland | `.config/hypr/` | Lua 설정(새 Omarchy 레이아웃). 모니터 배치처럼 PC마다 다른 것은 `hosts/<호스트 이름>.lua`에 두고, `monitors.lua`가 `/etc/hostname`을 읽어 그 PC의 파일만 불러옴. 파일이 없는 PC는 상단 바의 모니터 패널 설정만 씀. Organum은 `Super+Shift+O`, Jaevil은 `Super+Shift+V` |
-| Omarchy 셸 | `.config/omarchy/` | `shell.json`은 셸이 직접 다시 쓰는 파일이지만 링크를 따라가서 쓰므로 링크로 둠. 모든 PC가 같은 값을 씀(바 배경 `glassy`). 15분 뒤 잠금, 바에 tailscale 위젯, 직접 만든 작업공간 플러그인(`jaeus.workspaces`) |
+| Omarchy 셸 | `.config/omarchy/` | `shell.json`은 셸이 직접 다시 쓰는 파일이지만 링크를 따라가서 쓰므로 링크로 둠. 모든 PC가 같은 값을 씀(바 배경 `opaque`). 15분 뒤 잠금, 바에 tailscale 위젯, 직접 만든 작업공간 플러그인(`jaeus.workspaces`) |
 | 터미널 | `.config/foot/`, `.config/tmux/`, `.config/herdr/` | foot·tmux·herdr 모두 대화형 셸로 fish를 띄움. 로그인 셸은 bash 그대로 |
 | fish | `.config/fish/` | Omarchy의 bash 설정을 옮겨 온 `conf.d/omarchy.fish` 포함. `fish_variables`는 추적하지 않음 |
 | 프롬프트 | `.config/starship.toml` | pastel-powerline 프리셋 |
