@@ -1,1 +1,1 @@
-../../../../../.local/state/omarchy/current/theme/neovim.lua
+/home/jaeus/.local/state/omarchy/current/theme/neovim.lua

@@ -17,7 +17,8 @@ Omarchy(Arch + Hyprland) 데스크톱의 개인 설정 저장소입니다. 이 �
 설치 스크립트는 없고 링크는 손으로 겁니다.
 
 ```bash
-git clone https://github.com/JaeUs3792/dotfiles.git ~/.dotfiles
+git clone https://github.com/JaeUs3792/dotfiles.git ~/Work/dotfiles
+ln -s Work/dotfiles ~/.dotfiles      # 아래 링크들은 모두 ~/.dotfiles 를 거침
 cd ~/.dotfiles && git switch omarchy
 
 # 폴더 통째로 링크하는 것
@@ -50,6 +51,7 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
 | Hyprland | `.config/hypr/` | Lua 설정(새 Omarchy 레이아웃). 모니터 배치처럼 PC마다 다른 것은 `hosts/<호스트 이름>.lua`에 두고, `monitors.lua`가 `/etc/hostname`을 읽어 그 PC의 파일만 불러옴. 파일이 없는 PC는 상단 바의 모니터 패널 설정만 씀. Organum은 `Super+Shift+O`, Jaevil은 `Super+Shift+V` |
 | Omarchy 셸 | `.config/omarchy/` | `shell.json`은 셸이 직접 다시 쓰는 파일이지만 링크를 따라가서 쓰므로 링크로 둠. 모든 PC가 같은 값을 씀(바 배경 `opaque`). 15분 뒤 잠금, 바에 tailscale 위젯, 직접 만든 작업공간 플러그인(`jaeus.workspaces`) |
 | 터미널 | `.config/foot/`, `.config/tmux/`, `.config/herdr/` | foot·tmux·herdr 모두 대화형 셸로 fish를 띄움. 로그인 셸은 bash 그대로 |
+| Neovim | `.config/nvim/` | `lua/plugins/theme.lua`는 Omarchy 테마로 가는 **절대 경로** 링크(`/home/jaeus/.local/state/omarchy/current/theme/neovim.lua`). 상대 경로 링크는 저장소 위치에 따라 깨지기 때문. 사용자 이름이 `jaeus`가 아닌 PC에서는 다시 걸어야 함 |
 | fish | `.config/fish/` | Omarchy의 bash 설정을 옮겨 온 `conf.d/omarchy.fish` 포함. `fish_variables`는 추적하지 않음 |
 | 프롬프트 | `.config/starship.toml` | pastel-powerline 프리셋 |
 | yazi | `.config/yazi/`, `scripts/yazi-*` | 플러그인은 `ya pkg install`로 설치(저장소에는 `package.toml`만). `scripts/`는 yazi의 검색·드라이브 이동용 |
