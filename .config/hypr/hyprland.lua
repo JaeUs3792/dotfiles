@@ -27,3 +27,6 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- Vivado asks for focus whenever a run finishes or a dialog pops up; ignore the request.
+o.window("^Vivado$", { focus_on_activate = false })
