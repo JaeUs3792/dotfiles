@@ -31,6 +31,7 @@ ln -s ~/.dotfiles/.config/starship.toml  ~/.config/starship.toml
 ln -s ~/.dotfiles/.config/mimeapps.list  ~/.config/mimeapps.list
 ln -s ~/.dotfiles/.config/omarchy/shell.json ~/.config/omarchy/shell.json
 ln -s ~/.dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
+ln -s ~/.dotfiles/.config/fcitx5/config ~/.config/fcitx5/config
 ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
       ~/.config/omarchy/plugins/jaeus.workspaces
 ```
@@ -56,6 +57,7 @@ ln -s ~/.dotfiles/.config/omarchy/plugins/jaeus.workspaces \
 | 프롬프트 | `.config/starship.toml` | pastel-powerline 프리셋 |
 | yazi | `.config/yazi/`, `scripts/yazi-*` | 플러그인은 `ya pkg install`로 설치(저장소에는 `package.toml`만). `scripts/`는 yazi의 검색·드라이브 이동용 |
 | lazygit | `.config/lazygit/` | 한국어 UI, Nerd Font 아이콘, delta side-by-side diff |
+| 한글 입력(fcitx5) | `.config/fcitx5/config` | 왼쪽 Shift만 눌러도 한/영이 바뀌던 Omarchy 기본값을 끔(2026-12-15). `[Hotkey/AltTriggerKeys]`는 빈 채로 남겨 둠. 제목까지 지우면 fcitx5 기본값인 `Shift_L`로 돌아감. Omarchy 마이그레이션 `1791676907`이 아직 실행되지 않은 PC에서는 업데이트 때 `0=Shift_L`이 다시 들어가므로 그때 지움. 한/영 전환은 한/영 키와 `Super+I` |
 | 기본 앱 | `.config/mimeapps.list` | 기본 브라우저는 Zen, 텍스트 파일은 Omarchy 편집기 |
 | Zen 브라우저 | `.config/zen/user.js` | 아래 참고 |
 
