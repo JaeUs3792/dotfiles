@@ -6,7 +6,7 @@ Omarchy 기본 설치 이후에 직접 추가한 패키지 목록입니다. 새�
 한 번에 설치:
 
 ```bash
-omarchy pkg add zen-browser-bin yazi fish gimp godot git-delta smartmontools libva-utils distrobox \
+omarchy pkg add zen-browser-bin yazi fish gimp godot git-delta smartmontools libva-utils distrobox spotify-launcher \
   ttf-firacode-nerd ttf-nerd-fonts-symbols-mono \
   gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav
 ```
@@ -31,6 +31,7 @@ omarchy pkg add zen-browser-bin yazi fish gimp godot git-delta smartmontools lib
 | `gst-plugins-bad` | 위와 같음 | 없음 | 2026-12-04 |
 | `gst-libav` | 위와 같음 (FFmpeg 기반 코덱) | 없음 | 2026-12-04 |
 | `distrobox` | Vivado·PetaLinux 2024.2용 Ubuntu 22.04 컨테이너 (`vivado-ubuntu`, podman 백엔드) | `~/.bashrc`의 컨테이너 전용 Xilinx 블록, `~/.Xilinx/Vivado/2024.2/vivado.xml`의 `SCALING_TYPE=3`·`SCALE_BY=200` (4K 2배 배율, 둘 다 저장소 밖) | 2026-12-09 |
+| `spotify-launcher` | Spotify 공식 클라이언트 설치·업데이트 관리 (처음 실행할 때 클라이언트를 받음) | 없음 | 2026-12-15 |
 
 ## AUR
 
