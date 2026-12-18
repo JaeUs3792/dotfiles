@@ -22,13 +22,14 @@ ln -s Work/dotfiles ~/.dotfiles      # 아래 링크들은 모두 ~/.dotfiles �
 cd ~/.dotfiles && git switch omarchy
 
 # 폴더 통째로 링크하는 것
-for d in fish foot hypr lazygit mpv nvim tmux yazi; do
+for d in fish foot ghostty hypr lazygit mpv nvim tmux yazi; do
   ln -s ~/.dotfiles/.config/$d ~/.config/$d
 done
 
 # 파일 하나만 링크하는 것
 ln -s ~/.dotfiles/.config/starship.toml  ~/.config/starship.toml
 ln -s ~/.dotfiles/.config/mimeapps.list  ~/.config/mimeapps.list
+ln -s ~/.dotfiles/.config/xdg-terminals.list ~/.config/xdg-terminals.list
 ln -s ~/.dotfiles/.config/omarchy/shell.json ~/.config/omarchy/shell.json
 ln -s ~/.dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
 ln -s ~/.dotfiles/.config/fcitx5/config ~/.config/fcitx5/config
@@ -52,7 +53,7 @@ ln -s ~/.dotfiles/.local/bin/organum ~/.local/bin/organum
 |---|---|---|
 | Hyprland | `.config/hypr/` | Lua 설정(새 Omarchy 레이아웃). 모니터 배치처럼 PC마다 다른 것은 `hosts/<호스트 이름>.lua`에 두고, `monitors.lua`가 `/etc/hostname`을 읽어 그 PC의 파일만 불러옴. 파일이 없는 PC는 상단 바의 모니터 패널 설정만 씀. Organum은 `Super+Shift+O`, Jaevil은 `Super+Shift+V` |
 | Omarchy 셸 | `.config/omarchy/` | `shell.json`은 셸이 직접 다시 쓰는 파일이지만 링크를 따라가서 쓰므로 링크로 둠. 모든 PC가 같은 값을 씀(바 배경 `opaque`). 15분 뒤 잠금, 바에 tailscale 위젯, 직접 만든 작업공간 플러그인(`jaeus.workspaces`) |
-| 터미널 | `.config/foot/`, `.config/tmux/`, `.config/herdr/` | foot·tmux·herdr 모두 대화형 셸로 fish를 띄움. 로그인 셸은 bash 그대로 |
+| 터미널 | `.config/ghostty/`, `.config/xdg-terminals.list`, `.config/foot/`, `.config/tmux/`, `.config/herdr/` | 기본 터미널은 Ghostty(2026-12-17). Kitty graphics protocol로 이미지를 표시하려고 foot에서 바꿈. herdr 안에서도 보이도록 `kitty_graphics = true`. ghostty·foot·tmux·herdr 모두 대화형 셸로 fish를 띄움. 로그인 셸은 bash 그대로 |
 | Neovim | `.config/nvim/` | `lua/plugins/theme.lua`는 Omarchy 테마로 가는 **절대 경로** 링크(`/home/jaeus/.local/state/omarchy/current/theme/neovim.lua`). 상대 경로 링크는 저장소 위치에 따라 깨지기 때문. 사용자 이름이 `jaeus`가 아닌 PC에서는 다시 걸어야 함 |
 | fish | `.config/fish/` | Omarchy의 bash 설정을 옮겨 온 `conf.d/omarchy.fish` 포함. `fish_variables`는 추적하지 않음 |
 | 프롬프트 | `.config/starship.toml` | pastel-powerline 프리셋 |

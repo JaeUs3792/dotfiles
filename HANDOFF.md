@@ -8,7 +8,7 @@
 
 | 대상 | 내용 |
 |---|---|
-| 브랜치 | 모든 PC가 `omarchy` 하나를 씀. `omarchy-hsc`, `omarchy-linhome`은 확인 후 삭제 예정 |
+| 브랜치 | 모든 PC가 `omarchy` 하나를 씀. 원격 `omarchy-linhome`은 `omarchy`에 병합하고 2026-12-18에 삭제. `omarchy-hsc`는 확인 후 삭제 예정 |
 | 저장소 위치 | `~/Work/dotfiles`에 두고 `~/.dotfiles`는 그곳을 가리키는 링크 |
 | 모니터 | linhome의 3대 배치가 `monitors.lua`에서 `.config/hypr/hosts/jaeus-home-lin.lua`로 이동. `monitors.lua`가 `/etc/hostname`을 읽어 그 PC의 파일만 불러옴 |
 | `shell.json` | 링크로 두고 모든 PC가 같은 값을 씀. linhome 저장소 값 그대로(바 배경 `opaque`)에서 dock의 `X` 고정만 뺌 |
@@ -22,10 +22,11 @@ herdr, zen, PACKAGES.md는 linhome 것 그대로입니다.
 ### 1. 남은 작업이 있는지 확인
 
 ```bash
-cd ~/.dotfiles && git status && git log --oneline origin/omarchy-linhome..HEAD
+cd ~/.dotfiles && git fetch && git status && git log --oneline origin/omarchy..HEAD
 ```
 
-커밋 안 된 변경이나 `ba21d5e` 이후의 새 커밋이 있으면 멈추고, 먼저 `omarchy`에
+`omarchy-linhome`은 `5711cbc`까지 병합했습니다. 커밋 안 된 변경이 있거나 위 명령에
+커밋이 나오면 멈추고, 먼저 `omarchy`에
 합칩니다. 없으면 다음으로 갑니다.
 
 ### 2. 저장소를 `~/Work/dotfiles`로 옮기기
@@ -70,11 +71,11 @@ ln -s ~/.dotfiles/.config/omarchy/shell.json ~/.config/omarchy/shell.json
 
 ```bash
 git branch -d omarchy-linhome
-git push origin --delete omarchy-linhome omarchy-hsc
+git push origin --delete omarchy-hsc
 git rm HANDOFF.md && git commit -m "docs : drop HANDOFF.md after linhome switch"
 ```
 
-hsc PC에서도 `git branch -d omarchy-hsc omarchy-linhome`으로 로컬 브랜치를 지웁니다.
+hsc PC에서도 `git branch -d omarchy-hsc`로 로컬 브랜치를 지웁니다.
 
 ## hsc에서 확인하지 못한 것
 

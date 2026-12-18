@@ -21,6 +21,9 @@ new_cwd = "follow"
 # Panes start fish, like foot (shell=fish); the login shell stays bash
 default_shell = "/usr/bin/fish"
 
+# Draw images in panes with the Kitty graphics protocol (Ghostty supports it, foot does not)
+kitty_graphics = true
+
 [keys]
 prefix = "ctrl+space"
 
