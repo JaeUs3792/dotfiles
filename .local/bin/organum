@@ -1,0 +1,16 @@
+#!/bin/sh
+# WebKitGTK cannot allocate GBM buffers on NVIDIA and leaves the window blank.
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+# Keep what Organum and its WebKit processes print. Started from the launcher
+# their output goes to /dev/null, so the line WebKit prints before aborting is
+# lost (renderer crash of 2026-12-09). One previous log is kept as organum.log.1.
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/organum"
+log="$log_dir/organum.log"
+mkdir -p "$log_dir"
+if [ -f "$log" ] && [ "$(wc -c <"$log")" -gt 1048576 ]; then
+  mv -f "$log" "$log.1"
+fi
+printf '=== %s organum started (pid %s) ===\n' "$(date '+%F %T')" "$$" >>"$log"
+
+exec "$HOME/.local/share/organum/organum" "$@" >>"$log" 2>&1
