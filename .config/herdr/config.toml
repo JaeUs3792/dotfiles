@@ -38,7 +38,8 @@ copy_mode = "prefix+["
 # Panes
 # tmux's own defaults: prefix " stacks (split-window -v), prefix % goes side by side.
 # prefix+h is not a split here: it focuses the pane to the left (see below)
-split_horizontal = ['prefix+"', "alt+enter"]
+# No alt+enter here (tmux has M-Enter): the key is left for the program in the pane
+split_horizontal = 'prefix+"'
 split_vertical = ["prefix+v", "prefix+%", "alt+shift+enter"]
 close_pane = ["prefix+x", "alt+esc"]
 zoom = "prefix+z"
