@@ -68,8 +68,8 @@ rename_tab = "prefix+r"
 # prefix+k focuses the pane above, so this is tmux's default kill-window key
 close_tab = "prefix+&"
 switch_tab = ["prefix+1..9", "alt+1..9"]
-previous_tab = ["prefix+p", "alt+left"]
-next_tab = ["prefix+n", "alt+right"]
+previous_tab = ["prefix+p", "alt+left", "alt+h"]
+next_tab = ["prefix+n", "alt+right", "alt+l"]
 
 # Like swap-window -t -1/+1 on M-S-Left/Right
 move_tab_previous = "alt+shift+left"
