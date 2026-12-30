@@ -1,0 +1,12 @@
+#!/bin/bash
+# Rotate the focused monitor a quarter turn clockwise, and turn the laptop's
+# touchscreen and stylus with it so touches land where they're drawn.
+set -euo pipefail
+
+angle=$(omarchy-hyprland-monitor-rotate)
+[[ $angle =~ ^[0-9]+$ ]] || angle=0
+omarchy-hyprland-monitor-rotate $(( (angle + 90) % 360 ))
+
+transform=$(hyprctl monitors -j | jq -r '.[] | select(.name == "eDP-1") | .transform')
+[[ $transform =~ ^[0-7]$ ]] || exit 0
+hyprctl eval "hl.config({ input = { touchdevice = { output = \"eDP-1\", transform = $transform }, tablet = { output = \"eDP-1\", transform = $transform } } })" >/dev/null

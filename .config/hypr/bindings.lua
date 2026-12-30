@@ -58,3 +58,7 @@ o.rebind("SUPER + SHIFT + O", "Organum", { launch = "organum", focus = "^organum
 
 -- Jaevil editor.
 o.bind("SUPER + SHIFT + V", "Jaevil", { launch = "jaevil", focus = "^jaevil$" })
+
+-- Rotate the focused monitor a quarter turn clockwise each press (0→90→180→270),
+-- turning the touchscreen and stylus with it.
+o.bind("SUPER + ALT + R", "Rotate monitor", os.getenv("HOME") .. "/.config/hypr/scripts/rotate-screen")
